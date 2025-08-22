@@ -1,0 +1,1137 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 - The Pinnacle of Motorsport</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --f1-red: #e10600;
+            --dark-bg: #1f1f27;
+            --darker-bg: #15151e;
+            --light-text: #f4f4f4;
+            --accent: #38383f;
+            --highlight: #ff2800;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--darker-bg), var(--f1-red));
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--f1-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--f1-red);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--f1-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1899&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--f1-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background-color: var(--highlight);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 3rem 0;
+            color: var(--f1-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background-color: var(--accent);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 180px;
+            background-color: #2a2a35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .team-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .calendar {
+            background-color: var(--darker-bg);
+            padding: 4rem 0;
+        }
+
+        .race-card {
+            background: linear-gradient(to right, var(--accent), var(--darker-bg));
+            border-left: 5px solid var(--f1-red);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .race-date {
+            background-color: var(--f1-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .drivers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .driver-card {
+            background: linear-gradient(to bottom right, var(--accent), var(--darker-bg));
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .driver-img {
+            width: 120px;
+            background-color: #2a2a35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .driver-info {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .driver-info h3 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .driver-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background-color: var(--accent);
+            border-radius: 10px;
+            margin: 1rem;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            color: var(--f1-red);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--darker-bg);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--f1-red);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--f1-red);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .teams-grid, .drivers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>FORMULA 1</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Teams</a>
+                <a href="#">Drivers</a>
+                <a href="#">Calendar</a>
+                <a href="#">History</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>FORMULA 1 RACING</h1>
+        <p>The pinnacle of motorsport where cutting-edge technology meets human skill and courage</p>
+        <a href="#" class="cta-button">Explore The World of F1</a>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">2023 Teams</h2>
+        <div class="teams-grid">
+            <div class="team-card">
+                <div class="team-img" style="color: #00D2BE;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Red Bull Racing</h3>
+                    <p>Oracle Red Bull Racing, competing with Honda RBPT power units. Reigning Constructors' Champions.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #00D2BE;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Mercedes-AMG</h3>
+                    <p>Mercedes-AMG Petronas F1 Team, 8-time Constructors' Champions with a legacy of dominance.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #DC0000;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Ferrari</h3>
+                    <p>Scuderia Ferrari, the most iconic and successful team in Formula 1 history.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #006F62;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Aston Martin</h3>
+                    <p>Aston Martin Aramco Cognizant F1 Team, the green British racing outfit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="calendar">
+        <div class="container">
+            <h2 class="section-title">2023 Race Calendar</h2>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Bahrain Grand Prix</h3>
+                    <p>Bahrain International Circuit</p>
+                </div>
+                <div class="race-date">March 5</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Saudi Arabian GP</h3>
+                    <p>Jeddah Corniche Circuit</p>
+                </div>
+                <div class="race-date">March 19</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Australian Grand Prix</h3>
+                    <p>Albert Park Circuit</p>
+                </div>
+                <div class="race-date">April 2</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Monaco Grand Prix</h3>
+                    <p>Circuit de Monaco</p>
+                </div>
+                <div class="race-date">May 28</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Canadian Grand Prix</h3>
+                    <p>Circuit Gilles Villeneuve</p>
+                </div>
+                <div class="race-date">June 18</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Top Drivers</h2>
+        <div class="drivers">
+            <div class="driver-card">
+                <div class="driver-img" style="color: #1E41FF;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Max Verstappen</h3>
+                    <p>Red Bull Racing</p>
+                    <p>Reigning 2-time World Champion from Netherlands</p>
+                </div>
+            </div>
+            
+            <div class="driver-card">
+                <div class="driver-img" style="color: #00D2BE;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Lewis Hamilton</h3>
+                    <p>Mercedes-AMG</p>
+                    <p>7-time World Champion from Great Britain</p>
+                </div>
+            </div>
+            
+            <div class="driver-card">
+                <div class="driver-img" style="color: #DC0000;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Charles Leclerc</h3>
+                    <p>Ferrari</p>
+                    <p>Monegasque driver and Ferrari's hope for the championship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">F1 Facts & Stats</h2>
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <div class="stat-number">370 km/h</div>
+                <div class="stat-desc">Top Speed Record</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-cogs"></i>
+                <div class="stat-number">1000+ HP</div>
+                <div class="stat-desc">Hybrid Power Units</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-history"></i>
+                <div class="stat-number">1.8s</div>
+                <div class="stat-desc">Pit Stop Record</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-globe"></i>
+                <div class="stat-number">24</div>
+                <div class="stat-desc">Races in 2023</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About F1</h3>
+                <p>Formula 1 is the highest class of international racing for open-wheel single-seater formula racing cars sanctioned by the FIA.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for the latest news and updates from the world of Formula 1.</p>
+                <form>
+                    <input type="email" placeholder="Your Email" style="padding: 10px; width: 80%; margin-top: 10px; border-radius: 5px; border: none;">
+                    <button type="submit" style="background: var(--f1-red); color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-top: 10px; cursor: pointer;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Formula 1 Fan Site. This is a demo website for educational purposes only.</p>
+        </div>
+    </footer>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formula 1 - The Pinnacle of Motorsport</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --f1-red: #e10600;
+            --dark-bg: #1f1f27;
+            --darker-bg: #15151e;
+            --light-text: #f4f4f4;
+            --accent: #38383f;
+            --highlight: #ff2800;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--darker-bg), var(--f1-red));
+            padding: 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--f1-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--f1-red);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--f1-red);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1899&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--f1-red);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background-color: var(--highlight);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 3rem 0;
+            color: var(--f1-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background-color: var(--accent);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            height: 180px;
+            background-color: #2a2a35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .team-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .calendar {
+            background-color: var(--darker-bg);
+            padding: 4rem 0;
+        }
+
+        .race-card {
+            background: linear-gradient(to right, var(--accent), var(--darker-bg));
+            border-left: 5px solid var(--f1-red);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .race-date {
+            background-color: var(--f1-red);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .drivers {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .driver-card {
+            background: linear-gradient(to bottom right, var(--accent), var(--darker-bg));
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .driver-img {
+            width: 120px;
+            background-color: #2a2a35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .driver-info {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .driver-info h3 {
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .driver-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin: 4rem 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            padding: 2rem;
+            background-color: var(--accent);
+            border-radius: 10px;
+            margin: 1rem;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-item i {
+            font-size: 3rem;
+            color: var(--f1-red);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--darker-bg);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--f1-red);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--f1-red);
+        }
+
+        .copyright {
+            margin-top: 3rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .teams-grid, .drivers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <span>FORMULA 1</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Teams</a>
+                <a href="#">Drivers</a>
+                <a href="#">Calendar</a>
+                <a href="#">History</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>FORMULA 1 RACING</h1>
+        <p>The pinnacle of motorsport where cutting-edge technology meets human skill and courage</p>
+        <a href="#" class="cta-button">Explore The World of F1</a>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">2023 Teams</h2>
+        <div class="teams-grid">
+            <div class="team-card">
+                <div class="team-img" style="color: #00D2BE;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Red Bull Racing</h3>
+                    <p>Oracle Red Bull Racing, competing with Honda RBPT power units. Reigning Constructors' Champions.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #00D2BE;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Mercedes-AMG</h3>
+                    <p>Mercedes-AMG Petronas F1 Team, 8-time Constructors' Champions with a legacy of dominance.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #DC0000;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Ferrari</h3>
+                    <p>Scuderia Ferrari, the most iconic and successful team in Formula 1 history.</p>
+                </div>
+            </div>
+            
+            <div class="team-card">
+                <div class="team-img" style="color: #006F62;">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="team-info">
+                    <h3>Aston Martin</h3>
+                    <p>Aston Martin Aramco Cognizant F1 Team, the green British racing outfit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="calendar">
+        <div class="container">
+            <h2 class="section-title">2023 Race Calendar</h2>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Bahrain Grand Prix</h3>
+                    <p>Bahrain International Circuit</p>
+                </div>
+                <div class="race-date">March 5</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Saudi Arabian GP</h3>
+                    <p>Jeddah Corniche Circuit</p>
+                </div>
+                <div class="race-date">March 19</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Australian Grand Prix</h3>
+                    <p>Albert Park Circuit</p>
+                </div>
+                <div class="race-date">April 2</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Monaco Grand Prix</h3>
+                    <p>Circuit de Monaco</p>
+                </div>
+                <div class="race-date">May 28</div>
+            </div>
+            
+            <div class="race-card">
+                <div class="race-info">
+                    <h3>Canadian Grand Prix</h3>
+                    <p>Circuit Gilles Villeneuve</p>
+                </div>
+                <div class="race-date">June 18</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Top Drivers</h2>
+        <div class="drivers">
+            <div class="driver-card">
+                <div class="driver-img" style="color: #1E41FF;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Max Verstappen</h3>
+                    <p>Red Bull Racing</p>
+                    <p>Reigning 2-time World Champion from Netherlands</p>
+                </div>
+            </div>
+            
+            <div class="driver-card">
+                <div class="driver-img" style="color: #00D2BE;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Lewis Hamilton</h3>
+                    <p>Mercedes-AMG</p>
+                    <p>7-time World Champion from Great Britain</p>
+                </div>
+            </div>
+            
+            <div class="driver-card">
+                <div class="driver-img" style="color: #DC0000;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="driver-info">
+                    <h3>Charles Leclerc</h3>
+                    <p>Ferrari</p>
+                    <p>Monegasque driver and Ferrari's hope for the championship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">F1 Facts & Stats</h2>
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-tachometer-alt"></i>
+                <div class="stat-number">370 km/h</div>
+                <div class="stat-desc">Top Speed Record</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-cogs"></i>
+                <div class="stat-number">1000+ HP</div>
+                <div class="stat-desc">Hybrid Power Units</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-history"></i>
+                <div class="stat-number">1.8s</div>
+                <div class="stat-desc">Pit Stop Record</div>
+            </div>
+            
+            <div class="stat-item">
+                <i class="fas fa-globe"></i>
+                <div class="stat-number">24</div>
+                <div class="stat-desc">Races in 2023</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About F1</h3>
+                <p>Formula 1 is the highest class of international racing for open-wheel single-seater formula racing cars sanctioned by the FIA.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe for the latest news and updates from the world of Formula 1.</p>
+                <form>
+                    <input type="email" placeholder="Your Email" style="padding: 10px; width: 80%; margin-top: 10px; border-radius: 5px; border: none;">
+                    <button type="submit" style="background: var(--f1-red); color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-top: 10px; cursor: pointer;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 Formula 1 Fan Site. This is a demo website for educational purposes only.</p>
+        </div>
+    </footer>
+</body>
+</html>
